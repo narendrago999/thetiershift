@@ -11,7 +11,7 @@
   let activeObjectUrl=null;
   const showStatus=(message,type='')=>{status.textContent=message;status.className='rd-status '+type;status.hidden=false;};
   const hideResult=()=>{result.hidden=true;preview.replaceChildren();downloadArea.replaceChildren();downloadArea.hidden=true;if(activeObjectUrl){URL.revokeObjectURL(activeObjectUrl);activeObjectUrl=null;}};
-  const setBusy=(busy)=>{check.disabled=busy;check.querySelector('span').textContent=busy?'Checking…':'Preview video';};
+  const setBusy=(busy)=>{check.disabled=busy;check.querySelector('span').textContent=busy?'Checking…':'Check link';};
   function normaliseInstagram(raw){
     let u;try{u=new URL(raw);}catch{return null;}
     const host=u.hostname.toLowerCase().replace(/^www\./,'').replace(/^m\./,'');

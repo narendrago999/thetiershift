@@ -23,6 +23,27 @@
   function isDirectVideo(u){
     return /\.(mp4|m4v|webm|mov)(?:$|[?#])/i.test(u.pathname+u.search+u.hash);
   }
+  function socialPlatform(u){
+    const h=u.hostname.toLowerCase().replace(/^www\\./,'').replace(/^m\\./,'');
+    if(h==='facebook.com'||h==='fb.watch')return 'facebook';
+    if(h==='youtube.com'||h==='youtu.be')return 'youtube';
+    return null;
+  }
+  async function loadSocialPlatform(u,platform){
+    const label=platform==='youtube'?'YouTube':'Facebook';
+    let src='';
+    if(platform==='youtube'){
+      let id=u.hostname==='youtu.be'?u.pathname.slice(1):u.searchParams.get('v');
+      if(!id){const m=u.pathname.match(/\\/(?:shorts|embed)\\/([^/?]+)/);id=m&&m[1];}
+      if(!id)throw new Error('Unsupported YouTube link format.');
+      src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id);
+    }else{src='https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(u.href)+'&show_text=false';}
+    title.textContent=label+' video preview';
+    const frame=document.createElement('iframe');frame.src=src;frame.title=label+' video preview';frame.loading='lazy';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
+    preview.appendChild(frame);result.hidden=false;state.textContent='Preview only';state.className='rd-state';
+    const note=document.createElement('div');note.className='rd-unavailable';note.textContent='This platform embed provides a preview, not the original MP4 file. Use official download options where available, or a direct video URL you are authorised to download.';area.appendChild(note);area.hidden=false;
+    showStatus(label+' link recognised. Preview availability depends on the platform. The embed does not provide a downloadable video file.');
+  }
   async function loadInstagram(url){
     title.textContent='Instagram Reel preview';
     state.textContent='Preview only';state.className='rd-state';
@@ -71,6 +92,7 @@
     try{
       const instagram=normaliseInstagram(raw);
       if(instagram){await loadInstagram(instagram.url);return;}
+      const platform=socialPlatform(u);if(platform){await loadSocialPlatform(u,platform);return;}
       if(isDirectVideo(u)){await loadDirectVideo(u.href);return;}
       showStatus('This link is not a recognised Instagram Reel or direct video file. Please check the URL and try again.','error');
     }catch(err){

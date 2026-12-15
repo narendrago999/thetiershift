@@ -27,7 +27,7 @@ body{margin:0;background:#f5f7fc;color:#17243b;font-family:Inter,Arial,sans-seri
 .rd-result-head h2{font:600 19px "Space Grotesk",sans-serif;margin:5px 0 0;color:#17243b}
 .rd-state{font-size:11px;font-weight:800;border-radius:30px;padding:7px 10px;background:#fff3df;color:#96600d}
 .rd-state.ready{background:#e7f8f2;color:#13775a}.rd-preview{min-height:100px;display:flex;justify-content:center;align-items:center;overflow:hidden;border-radius:10px;background:#f0f3f8;padding:10px}
-.rd-preview video{display:block;width:min(100%,420px);max-height:620px;border-radius:8px;background:#080d16}
+.rd-preview iframe{display:block;width:min(100%,560px);height:420px;border:0;border-radius:8px;background:#080d16}.rd-preview video{display:block;width:min(100%,420px);max-height:620px;border-radius:8px;background:#080d16}
 .rd-preview .instagram-media{margin:0 auto!important;min-width:0!important;max-width:540px!important;width:100%!important}
 .rd-download-area{margin-top:14px}
 .rd-download-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#0f9b78;color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:13px 18px;border-radius:9px;border:0;cursor:pointer}
